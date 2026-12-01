@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pretty Little Nails | Beautiful Nails, Made Easy</title>
+<meta name="description" content="Discover beautiful press-on nails from Pretty Little Nails. Find your perfect set.">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Georgia, serif;
+  background: #fffaf8;
+  color: #594047;
+}
+
+header {
+  padding: 24px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fffaf8;
+}
+
+.logo {
+  font-size: 23px;
+  letter-spacing: 2px;
+  color: #a66e7c;
+}
+
+nav a {
+  text-decoration: none;
+  color: #75545d;
+  margin-left: 22px;
+  font-size: 14px;
+}
+
+.hero {
+  background: #f4e2e3;
+  text-align: center;
+  padding: 85px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 75px);
+  font-weight: normal;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 17px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  background: #a66e7c;
+  color: white;
+  padding: 15px 30px;
+  text-decoration: none;
+  border-radius: 3px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+section {
+  padding: 70px 7%;
+  text-align: center;
+}
+
+h2 {
+  font-size: 36px;
+  font-weight: normal;
+  margin-bottom: 18px;
+}
+
+.intro {
+  max-width: 550px;
+  margin: 0 auto 35px;
+  line-height: 1.8;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.product img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.product h3 {
+  margin: 15px 0 8px;
+  font-size: 21px;
+  font-weight: normal;
+}
+
+.product p {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.how {
+  background: #f8eeee;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.steps h3 {
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: normal;
+}
+
+.steps p {
+  line-height: 1.7;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.about p {
+  max-width: 600px;
+  margin: auto;
+  line-height: 1.9;
+}
+
+.contact {
+  background: #f4e2e3;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+  background: #fffaf8;
+}
+
+@media(max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 18px;
+  }
+  nav a {
+    margin: 0 8px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Pretty Little Nails</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>Pretty nails,<br>little moments.</h1>
+  <p>Beautiful press-on nails, made just for you.</p>
+  <a href="#shop" class="btn">EXPLORE THE COLLECTION</a>
+</div>
+
+<section id="shop">
+  <h2>Our Collection</h2>
+  <p class="intro">
+    Find your perfect set. From everyday elegance
+    to something a little extra special.
+  </p>
+
+  <div class="products">
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700" alt="Nail design">
+      <h3>The Everyday Edit</h3>
+      <p>Simple, timeless and effortlessly pretty.</p>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=700" alt="Nail design">
+      <h3>The Glam Edit</h3>
+      <p>A little sparkle for your special moments.</p>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=700" alt="Nail design">
+      <h3>The Classic Edit</h3>
+      <p>Beautiful styles you'll always come back to.</p>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <h2>How It Works</h2>
+  <p class="intro">Your perfect nails in three simple steps.</p>
+
+  <div class="steps">
+    <div>
+      <h3>01. Choose</h3>
+      <p>Find the nail set that suits your style.</p>
+    </div>
+    <div>
+      <h3>02. Order</h3>
+      <p>Send us a message to arrange your order.</p>
+    </div>
+    <div>
+      <h3>03. Enjoy</h3>
+      <p>Get your nails ready and enjoy your new look!</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>A Little About Us</h2>
+  <p>
+    Welcome to Pretty Little Nails! We believe that
+    feeling beautiful should be simple. Our press-on
+    nails are all about adding a little confidence,
+    creativity and something special to your everyday.
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Let's Get Pretty</h2>
+  <p class="intro">
+    Ready to find your perfect set?
+    Get in touch and let's make it happen.
+  </p>
+  <!-- Replace the # below with your Instagram profile URL -->
+  <a href="#" class="btn">FOLLOW US ON INSTAGRAM</a>
+</section>
+
+<footer>
+  © 2026 Pretty Little Nails. All rights reserved.
+</footer>
+
+</body>
+</html>
