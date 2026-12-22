@@ -15,6 +15,39 @@ body {
   color: #594047;
 }
 
+.announcement-bar {
+  overflow: hidden;
+  padding: 10px 0;
+  background: #a66e7c;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.announcement-track {
+  display: flex;
+  width: max-content;
+  animation: announcement-scroll 20s linear infinite;
+}
+
+.announcement-message {
+  flex: 0 0 auto;
+  padding-right: 60px;
+  white-space: nowrap;
+}
+
+@keyframes announcement-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-track {
+    animation: none;
+  }
+}
+
 header {
   padding: 24px 7%;
   display: flex;
@@ -163,6 +196,13 @@ footer {
 </head>
 
 <body>
+
+<div class="announcement-bar" role="region" aria-label="Delivery offer">
+  <div class="announcement-track">
+    <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+    <span class="announcement-message" aria-hidden="true">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+  </div>
+</div>
 
 <header>
   <div class="logo">Pretty Little Nails</div>
