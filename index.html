@@ -89,21 +89,119 @@ nav a {
 }
 
 .hero {
-  background: #f4e2e3;
-  text-align: center;
-  padding: 85px 20px;
+  position: relative;
+  min-height: 560px;
+  overflow: hidden;
+  color: #fff;
+  background: #355a78;
 }
 
-.hero h1 {
-  font-size: clamp(42px, 8vw, 75px);
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 700ms ease, visibility 700ms ease;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-slide::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(20 32 48 / 72%), rgb(20 32 48 / 8%));
+  content: "";
+}
+
+.hero-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  width: min(580px, 100%);
+  text-align: left;
+}
+
+.hero-copy h1 {
+  font-size: clamp(38px, 6vw, 68px);
   font-weight: normal;
   font-style: italic;
-  margin-bottom: 20px;
+  line-height: 1.12;
+  margin-bottom: 24px;
 }
 
-.hero p {
-  font-size: 17px;
+.hero-copy p {
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.6;
   margin-bottom: 30px;
+}
+
+.hero .btn {
+  background: #fff;
+  color: #594047;
+}
+
+.hero-controls {
+  position: absolute;
+  z-index: 2;
+  right: 7%;
+  bottom: 28px;
+  left: 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-dots {
+  display: flex;
+  gap: 10px;
+}
+
+.hero-controls button {
+  min-width: 42px;
+  min-height: 42px;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 50%;
+  background: rgb(20 32 48 / 35%);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.hero-dots button {
+  min-width: 12px;
+  min-height: 12px;
+  padding: 0;
+}
+
+.hero-dots button[aria-current="true"] {
+  background: #fff;
+}
+
+.hero-toggle {
+  border-radius: 22px !important;
+  padding: 0 15px;
+  font-family: Arial, sans-serif !important;
+  font-size: 12px !important;
+}
+
+.hero-controls button:focus-visible,
+.hero .btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 
 .btn {
@@ -210,6 +308,26 @@ footer {
     margin: 0 8px;
     font-size: 12px;
   }
+  .hero {
+    min-height: 500px;
+  }
+  .hero-slide {
+    padding: 55px 8%;
+  }
+  .hero-slide::before {
+    background: linear-gradient(90deg, rgb(20 32 48 / 72%), rgb(20 32 48 / 25%));
+  }
+  .hero-controls {
+    right: 8%;
+    bottom: 20px;
+    left: 8%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    transition: none;
+  }
 }
 </style>
 </head>
@@ -252,10 +370,39 @@ footer {
   </nav>
 </header>
 
-<div class="hero" id="home">
-  <h1>Pretty nails,<br>little moments.</h1>
-  <p>Beautiful press-on nails, made just for you.</p>
-  <a href="#shop" class="btn">EXPLORE THE COLLECTION</a>
+<div class="hero" id="home" role="region" aria-label="Seasonal collections" aria-roledescription="carousel">
+  <div class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3" aria-hidden="false">
+    <img src="Limoncello%20Dreams%20on%20the%20Amalfi%20Coast.png" alt="Lemon-blue nail art overlooking the Amalfi Coast">
+    <div class="hero-copy">
+      <h1>A little piece of Italian summer, at your fingertips. 🍋💙</h1>
+      <a href="#shop" class="btn">SHOP NOW</a>
+    </div>
+  </div>
+  <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true" inert>
+    <img src="seasonal-collection-2.png" alt="">
+    <div class="hero-copy">
+      <h1>Your seasonal collection</h1>
+      <p>Fresh new favourites, made for the moment.</p>
+      <a href="#shop" class="btn">SHOP NOW</a>
+    </div>
+  </div>
+  <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true" inert>
+    <img src="seasonal-collection-3.png" alt="">
+    <div class="hero-copy">
+      <h1>A little seasonal magic</h1>
+      <p>Find your next favourite in our latest collection.</p>
+      <a href="#shop" class="btn">SHOP NOW</a>
+    </div>
+  </div>
+  <div class="hero-controls" role="group" aria-label="Slideshow controls">
+    <button type="button" class="hero-toggle" aria-label="Pause automatic slide rotation">Pause</button>
+    <div class="hero-dots" role="group" aria-label="Choose a slide">
+      <button type="button" aria-label="Show slide 1" aria-current="true"></button>
+      <button type="button" aria-label="Show slide 2" aria-current="false"></button>
+      <button type="button" aria-label="Show slide 3" aria-current="false"></button>
+    </div>
+    <button type="button" class="hero-next" aria-label="Show next slide">›</button>
+  </div>
 </div>
 
 <section id="shop">
@@ -329,6 +476,74 @@ footer {
 <footer>
   © 2026 Pretty Little Nails. All rights reserved.
 </footer>
+
+<script>
+const carousel = document.querySelector(".hero");
+const slides = Array.from(carousel.querySelectorAll(".hero-slide"));
+const dots = Array.from(carousel.querySelectorAll(".hero-dots button"));
+const toggle = carousel.querySelector(".hero-toggle");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let activeSlide = 0;
+let paused = reducedMotion.matches;
+let rotation;
+
+function showSlide(index) {
+  activeSlide = (index + slides.length) % slides.length;
+  slides.forEach((slide, slideIndex) => {
+    const active = slideIndex === activeSlide;
+    slide.classList.toggle("is-active", active);
+    slide.setAttribute("aria-hidden", String(!active));
+    slide.inert = !active;
+    dots[slideIndex].setAttribute("aria-current", String(active));
+  });
+}
+
+function stopRotation() {
+  window.clearInterval(rotation);
+}
+
+function startRotation() {
+  stopRotation();
+  if (!paused && !document.hidden) {
+    rotation = window.setInterval(() => showSlide(activeSlide + 1), 5000);
+  }
+}
+
+function updateToggle() {
+  toggle.textContent = paused ? "Play" : "Pause";
+  toggle.setAttribute("aria-label", `${paused ? "Play" : "Pause"} automatic slide rotation`);
+}
+
+carousel.querySelector(".hero-next").addEventListener("click", () => {
+  showSlide(activeSlide + 1);
+  startRotation();
+});
+
+dots.forEach((dot, index) => {
+  dot.addEventListener("click", () => {
+    showSlide(index);
+    startRotation();
+  });
+});
+
+toggle.addEventListener("click", () => {
+  paused = !paused;
+  updateToggle();
+  startRotation();
+});
+
+document.addEventListener("visibilitychange", startRotation);
+reducedMotion.addEventListener("change", (event) => {
+  if (event.matches) {
+    paused = true;
+    updateToggle();
+    stopRotation();
+  }
+});
+
+updateToggle();
+startRotation();
+</script>
 
 </body>
 </html>
