@@ -29,13 +29,32 @@ body {
 .announcement-track {
   display: flex;
   width: max-content;
-  animation: announcement-scroll 20s linear infinite;
+  animation: announcement-scroll 30s linear infinite;
+}
+
+.announcement-group {
+  display: flex;
+  flex: 0 0 max-content;
+  min-width: 100vw;
+  justify-content: space-around;
 }
 
 .announcement-message {
   flex: 0 0 auto;
-  padding-right: 60px;
+  padding: 0 24px;
   white-space: nowrap;
+}
+
+.announcement-accessible-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @keyframes announcement-scroll {
@@ -198,9 +217,28 @@ footer {
 <body>
 
 <div class="announcement-bar" role="region" aria-label="Delivery offer">
-  <div class="announcement-track">
-    <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
-    <span class="announcement-message" aria-hidden="true">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+  <span class="announcement-accessible-text">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+  <div class="announcement-track" aria-hidden="true">
+    <div class="announcement-group">
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+    </div>
+    <div class="announcement-group">
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+      <span class="announcement-message">FREE DELIVERY ON ALL NZ ORDERS OVER $75</span>
+    </div>
   </div>
 </div>
 
