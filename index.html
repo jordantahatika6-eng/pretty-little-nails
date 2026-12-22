@@ -12,16 +12,27 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+:root {
+  --lilac: #a875d5;
+  --lilac-dark: #59366e;
+  --lilac-soft: #f0e2fb;
+  --lime: #d9efa1;
+  --lime-dark: #4e6327;
+  --lime-soft: #eff7d9;
+  --page: #fcfaff;
+  --ink: #594047;
+}
+
 body {
   font-family: Georgia, serif;
-  background: #fffaf8;
-  color: #594047;
+  background: var(--page);
+  color: var(--ink);
 }
 
 .announcement-bar {
   overflow: hidden;
   padding: 10px 0;
-  background: #a66e7c;
+  background: var(--lilac-dark);
   color: #fff;
   font-family: Arial, sans-serif;
   font-size: 12px;
@@ -75,11 +86,11 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #fffaf8;
+  background: var(--page);
 }
 
 .logo {
-  color: #a875d5;
+  color: var(--lilac);
   font-family: "Lilita One", "Arial Rounded MT Bold", sans-serif;
   font-size: clamp(24px, 3vw, 34px);
   letter-spacing: 0.02em;
@@ -89,10 +100,26 @@ header {
 }
 
 nav a {
+  display: inline-block;
+  padding: 8px 11px;
+  border-radius: 18px;
   text-decoration: none;
-  color: #75545d;
-  margin-left: 22px;
+  color: var(--lilac-dark);
+  font-family: "Lilita One", "Arial Rounded MT Bold", sans-serif;
   font-size: 14px;
+}
+
+nav a:nth-child(odd) {
+  background: var(--lilac-soft);
+}
+
+nav a:nth-child(even) {
+  background: var(--lime-soft);
+}
+
+nav a:focus-visible {
+  outline: 3px solid var(--lilac-dark);
+  outline-offset: 3px;
 }
 
 .hero {
@@ -129,7 +156,7 @@ nav a {
 }
 
 .hero-slide--italy .hero-copy h1 {
-  color: #ffe27a;
+  color: var(--lime);
   font-family: "Bodoni MT", "Didot", "Cormorant Garamond", Georgia, serif;
   font-size: clamp(25px, 3.2vw, 40px);
   font-style: italic;
@@ -232,7 +259,7 @@ nav a {
 
 .btn {
   display: inline-block;
-  background: #a66e7c;
+  background: var(--lilac-dark);
   color: white;
   padding: 15px 30px;
   text-decoration: none;
@@ -286,7 +313,15 @@ h2 {
 }
 
 .how {
-  background: #f8eeee;
+  background: var(--lilac-soft);
+}
+
+.offer {
+  background: var(--lime-soft);
+}
+
+.offer h2 {
+  color: var(--lime-dark);
 }
 
 .steps {
@@ -315,14 +350,14 @@ h2 {
 }
 
 .contact {
-  background: #f4e2e3;
+  background: var(--lime-soft);
 }
 
 footer {
   text-align: center;
   padding: 25px;
   font-size: 12px;
-  background: #fffaf8;
+  background: var(--page);
 }
 
 @media(max-width: 600px) {
@@ -331,7 +366,7 @@ footer {
     gap: 18px;
   }
   nav a {
-    margin: 0 8px;
+    padding: 6px 8px;
     font-size: 12px;
   }
   .hero {
@@ -388,10 +423,11 @@ footer {
 
 <header>
   <div class="logo">Pretty Little Nails</div>
-  <nav>
+  <nav aria-label="Main navigation">
     <a href="#home">Home</a>
     <a href="#shop">Shop</a>
-    <a href="#about">About</a>
+    <a href="#three-for-100">3 for $100</a>
+    <a href="#how-to-apply">How to apply</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -459,22 +495,27 @@ footer {
   </div>
 </section>
 
-<section class="how">
-  <h2>How It Works</h2>
-  <p class="intro">Your perfect nails in three simple steps.</p>
+<section class="offer" id="three-for-100">
+  <h2>3 for $100</h2>
+  <p class="intro">Choose three favourite nail sets for $100.</p>
+  <a href="#shop" class="btn">SHOP THE COLLECTION</a>
+</section>
 
+<section class="how" id="how-to-apply">
+  <h2>How to Apply</h2>
+  <p class="intro">Get your press-on nails ready in three simple steps.</p>
   <div class="steps">
     <div>
-      <h3>01. Choose</h3>
-      <p>Find the nail set that suits your style.</p>
+      <h3>01. Prep</h3>
+      <p>Start with clean, dry nails and gently push back your cuticles.</p>
     </div>
     <div>
-      <h3>02. Order</h3>
-      <p>Send us a message to arrange your order.</p>
+      <h3>02. Select</h3>
+      <p>Match each press-on nail to the right size for your natural nails.</p>
     </div>
     <div>
-      <h3>03. Enjoy</h3>
-      <p>Get your nails ready and enjoy your new look!</p>
+      <h3>03. Apply</h3>
+      <p>Follow the adhesive instructions included with your set and press each nail firmly into place.</p>
     </div>
   </div>
 </section>
