@@ -112,6 +112,25 @@ nav a {
   visibility: visible;
 }
 
+.hero-slide--italy {
+  align-items: flex-start;
+  padding: clamp(32px, 6vw, 72px) 7%;
+}
+
+.hero-slide--italy .hero-copy {
+  width: min(440px, 65%);
+}
+
+.hero-slide--italy .hero-copy h1 {
+  color: #ffe27a;
+  font-family: "Bodoni MT", "Didot", "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(25px, 3.2vw, 40px);
+  font-style: italic;
+  line-height: 1.2;
+  text-shadow: 0 2px 12px rgb(20 32 48 / 55%);
+  margin-bottom: 18px;
+}
+
 .hero-slide::before {
   position: absolute;
   inset: 0;
@@ -371,7 +390,7 @@ footer {
 </header>
 
 <div class="hero" id="home" role="region" aria-label="Seasonal collections" aria-roledescription="carousel">
-  <div class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3" aria-hidden="false">
+  <div class="hero-slide hero-slide--italy is-active" role="group" aria-roledescription="slide" aria-label="1 of 3" aria-hidden="false">
     <img src="Limoncello%20Dreams%20on%20the%20Amalfi%20Coast.png" alt="Lemon-blue nail art overlooking the Amalfi Coast">
     <div class="hero-copy">
       <h1>A little piece of Italian summer, at your fingertips. 🍋💙</h1>
